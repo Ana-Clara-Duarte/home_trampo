@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página 02 com Modal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script src="js/home.js"></script>
+
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="search-container" style=" width: 70%; margin: 0px 30px;">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" placeholder="Pesquisar..." id="searchTrigger">
+        </div>
+
+        <div class="header-right-content" style=" width: 30%; display: flex; justify-content: flex-end;">
+            <div class="direita-header">
+                <a href="#">
+                    <button>
+                        <i class="bi bi-plus-circle"></i>
+                        <span>Create</span>
+                    </button>
+                </a>
+            </div>
+            <a href="perfil-empresa.html">
+                <figure class="profile-avatar">
+                    <img src="img/delfigos-logo.png" alt="Avatar do Usuário" style="width:100%; height:100%; border-radius:inherit; object-fit:cover;">
+                </figure>
+            </a>
+        </div>
+    </header>
+
+    <div class="modal" id="searchModal">
+        <div class="modal-header">
+            <h2>Resultados da Pesquisa</h2>
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="accounts">Contas</div>
+            <div class="tab" data-tab="posts">Posts</div>
+            <div class="tab" data-tab="jobs">Vagas</div>
+            <div class="indicator" id="indicator"></div>
+        </div>
+        
+        <div class="modal-content-wrapper">
+            <div class="tab-content active" id="accounts">
+                <div class="account-item">
+                    <div class="account-avatar">
+                        <img src="https://i.pravatar.cc/80?u=mamal" alt="Avatar MAMAL" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name">MAMAL Global Solutions</div>
+                        <div class="account-type">Usuário</div>
+                    </div>
+                </div>
+                <div class="account-item">
+                    <div class="account-avatar">
+                        <img src="https://i.pravatar.cc/80?u=nexus" alt="Avatar Nexus" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name">Nexus Innovations Ltd.</div>
+                        <div class="account-type">Empresa</div>
+                    </div>
+                </div>
+                <div class="account-item">
+                    <div class="account-avatar">
+                         <img src="https://i.pravatar.cc/80?u=anasilva" alt="Avatar Ana Silva" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name">Ana Silva Design Studio</div>
+                        <div class="account-type">Designer</div>
+                    </div>
+                </div>
+                <div class="account-item">
+                    <div class="account-avatar">
+                        <img src="https://i.pravatar.cc/80?u=joaopereira" alt="Avatar João Pereira" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                    </div>
+                    <div class="account-info">
+                        <div class="account-name">João Pereira Consultoria</div>
+                        <div class="account-type">Consultor</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="posts">
+                <div class="post-item">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <img src="https://i.pravatar.cc/64?u=photomaster" alt="Avatar PhotoMaster" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                        </div>
+                        <div class="post-user">PhotoMaster</div>
+                        <div class="post-time">2h atrás</div>
+                    </div>
+                    <div class="post-image-container">
+                        <img src="https://images.pexels.com/photos/346529/pexels-photo-346529.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Paisagem montanhosa" class="post-image">
+                        <div class="post-description">
+                            Paisagem deslumbrante capturada durante o pôr do sol nas montanhas. Natureza em seu esplendor máximo.
+                        </div>
+                    </div>
+                    <div class="post-stats">
+                        <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg> 124</div>
+                        <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 18</div>
+                    </div>
+                </div>
+                <div class="post-item">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <img src="https://i.pravatar.cc/64?u=techgadgets" alt="Avatar TechGadgets" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                        </div>
+                        <div class="post-user">TechGadgets</div>
+                        <div class="post-time">1d atrás</div>
+                    </div>
+                    <div class="post-image-container">
+                        <img src="https://images.pexels.com/photos/459653/pexels-photo-459653.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Novo laptop" class="post-image">
+                        <div class="post-description">
+                            Confira o novo laptop ultraleve com tela OLED de 14 polegadas. Performance e portabilidade.
+                        </div>
+                    </div>
+                    <div class="post-stats">
+                         <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg> 342</div>
+                         <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 47</div>
+                    </div>
+                </div>
+                 <div class="post-item">
+                    <div class="post-header">
+                        <div class="post-avatar">
+                            <img src="https://i.pravatar.cc/64?u=foodlover" alt="Avatar FoodLover" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                        </div>
+                        <div class="post-user">FoodLover</div>
+                        <div class="post-time">3d atrás</div>
+                    </div>
+                    <div class="post-image-container">
+                        <img src="https://images.pexels.com/photos/32254866/pexels-photo-32254866/free-photo-of-cenouras-fatiadas-de-molho-em-tigela-sobre-superficie-de-madeira.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Prato saudável" class="post-image">
+                        <div class="post-description">
+                            Nova receita de salada gourmet para o verão! Leve, refrescante e deliciosa. #food #healthy #summer
+                        </div>
+                    </div>
+                    <div class="post-stats">
+                         <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg> 289</div>
+                         <div class="post-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> 32</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="jobs">
+                <div class="job-item">
+                    <div class="job-title">Engenheiro de Software Pleno (Remoto)</div>
+                    <div class="job-category">Tecnologia - Desenvolvimento</div>
+                </div>
+                <div class="job-item">
+                    <div class="job-title">Designer UX/UI Sênior</div>
+                    <div class="job-category">Design - Experiência do Usuário</div>
+                </div>
+                 <div class="job-item">
+                    <div class="job-title">Analista de Marketing Digital</div>
+                    <div class="job-category">Marketing - Mídias Sociais</div>
+                </div>
+            </div>
+        </div> 
+        
+        <div class="quick-actions">
+            <br> 
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <div class="l-navbar" id="navbar">
+        <nav class="nav">
+            <div>
+                <div class="nav__brand">
+                    <ion-icon name="menu-outline" class="nav__toggle" id="nav-toggle"></ion-icon>
+                    <a href="home-empresa.html" class="nav__logo"> Trampo </a>
+                </div>
+                <div class="nav__list">
+                    <a href="home-empresa.html" class="nav__link">
+                        <ion-icon name="home-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name"> Home </span>
+                    </a>
+
+                    <a href="explorar.html" class="nav__link">
+                        <ion-icon name="pie-chart-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name"> Explorar </span>
+                    </a>
+
+                    <a href="batepapo-atualizar.html" class="nav__link">
+                        <ion-icon name="chatbubbles-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name"> Mensagens </span>
+                    </a>
+
+                    <div  class="nav__link collapse">
+                        <ion-icon name="folder-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name">Adm</span>
+
+                        <ion-icon name="chevron-down-outline" class="collapse__link"></ion-icon>
+
+                        <ul class="collapse__menu">
+                            <a href="home-moderador.html" class="collapse__sublink">Moderador</a>
+                            <a href="dashboard.html" class="collapse__sublink">Dashboard</a>
+                            <a href="crud.html" class="collapse__sublink">Crud</a>
+                        </ul>
+                    </div>
+
+                    <a href="notificacoes-atualizar.html" class="nav__link">
+                        <ion-icon name="notifications-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name">Notificações</span>
+                    </a>
+
+                    <a href="cu01.php" class="nav__link">
+                        <ion-icon name="add-circle-outline"  class="nav__icon"></ion-icon>
+                        <span class="nav__name">Criar</span>
+                    </a>
+                    
+                    <a href="config-plataforma.html" class="nav__link">
+                        <ion-icon name="settings-outline" class="nav__icon"></ion-icon>
+                        <span class="nav__name">Configurações</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="cadastrozao.html" class="nav__link">
+                <ion-icon name="log-out-outline" class="nav__icon"></ion-icon>
+                <span class="nav__name">Log Out</span>
+            </a>
+        </nav>
+    </div>
+
+    <main class="organizacao-feed">
+        <section class="feed-geral">
+            <div class="container-banner-wrapper">
+                <div class="container-banner">
+                    <div class="banner" style="display: flex; align-items: center; justify-content: space-between;">
+                        <div class="text-banner" style="flex-basis: 60%;">
+                            <h1>Olá, Usuário!</h1>
+                            <p>Encontre as melhores oportunidades e conexões.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container-post">
+                <div class="areapost">
+                    <div class="post">
+                        <div class="title-post">
+                            <div class="lado-esquerdo">
+                                <figure>
+                                    <img src="https://img.freepik.com/vetores-premium/design-de-logotipo-gradiente-de-cor-de-flor-de-jasmim_557569-253.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Perfil de Violet bebidas">
+                                </figure>
+                                <div class="text-title-post">
+                                    <h4>DevWorld Insights</h4>
+                                    <p>Rio de Janeiro - Brazil</p>
+                                </div>
+                            </div>
+                                <div class="lado-direito"> <i class="bi bi-three-dots"></i> </div>
+                        </div>
+                        <div class="imagem-post">
+                            <img src="https://img.freepik.com/fotos-gratis/conceito-de-colagem-de-avatar-metaverso_52683-96430.jpg?semt=ais_hybrid&w=740" alt="Postagem de Violet bebidas">
+                        </div>
+                        <div class="descricao">
+                            <p><span class="user-descr">DevWorld Insights:</span> Dicas essenciais para otimizar seu fluxo de trabalho com as últimas ferramentas de IA para desenvolvedores. #dev #ai #programming #tools</p>
+                        </div>
+                        <div class="interacao-post">
+                            <div class="area-total-interacao-post">
+                                <div class="lado-esq-int-post">
+                                    <figure><i class="bi bi-heart-fill text-danger"></i> <p>3.2k</p></figure> <figure><i class="bi bi-chat"></i> <p>157</p></figure>
+                                </div>
+                                <div class="lado-centro-int-post"> <input type="text" placeholder="Escreva um comentário..."> </div>
+                                <div class="lado-direi-int-post"> <a href="#"><figure><i class="bi bi-send"></i></figure></a> </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post" style="margin-top: 30px;">
+                        <div class="title-post">
+                            <div class="lado-esquerdo">
+                                <figure>
+                                    <img src="https://img.freepik.com/vetores-premium/um-logotipo-azul-e-branco-com-a-letra-c_65335-1979.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Perfil de Dev World">
+                                </figure>
+                                <div class="text-title-post">
+                                    <h4>DevWorld Insights</h4>
+                                    <p>São Paulo - Brazil</p>
+                                </div>
+                            </div>
+                            <div class="lado-direito"> <i class="bi bi-three-dots"></i> </div>
+                        </div>
+                        <div class="imagem-post">
+                            <img src="https://img.freepik.com/fotos-gratis/uma-jovem-freelancer-em-um-cafe-com-uma-xicara-de-cafe-e-uma-caixa-de-presente_169016-17584.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Postagem sobre desenvolvimento">
+                        </div>
+                        <div class="descricao">
+                            <p><span class="user-descr">DevWorld Insights:</span> Dicas essenciais para otimizar seu fluxo de trabalho com as últimas ferramentas de IA para desenvolvedores. #dev #ai #programming #tools</p>
+                        </div>
+                        <div class="interacao-post">
+                            <div class="area-total-interacao-post">
+                                <div class="lado-esq-int-post">
+                                    <figure><i class="bi bi-heart"></i> <p>1.8k</p></figure>
+                                    <figure><i class="bi bi-chat"></i> <p>92</p></figure>
+                                </div>
+                                <div class="lado-centro-int-post"> <input type="text" placeholder="Adicione seu insight..."> </div>
+                                <div class="lado-direi-int-post"> <a href="#"><figure><i class="bi bi-send"></i></figure></a> </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <aside class="container-lateral-feed">
+            <section class="area-lateral-feed">
+                <div class="sessao1-agenda">
+                    <div class="container-agenda">
+                        <div class="topo">
+                            <div class="hora-data">
+                                <div class="hora" id="current-time">17:43</div>
+                                <div class="data" id="current-date">ter, 27 de mai</div>
+                            </div>
+                            <div class="dias-da-semana">
+                                <button class="dia"><span>D</span></button>
+                                <button class="dia"><span>S</span></button>
+                                <button class="dia ativo"><span>T</span></button>
+                                <button class="dia"><span>Q</span></button>
+                                <button class="dia"><span>Q</span></button>
+                                <button class="dia"><span>S</span></button>
+                                <button class="dia"><span>S</span></button>
+                            </div>
+                        </div>
+                        <div class="titulo-agenda">
+                            <div class="area-icon">
+                                <div class="icone"></div>
+                                <h4>Agendamentos</h4>
+                            </div>
+                            <button class="btn-editar" id="btnEditar" title="Editar">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.41l-2.34-2.34a1.003 1.003 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                        </div>
+                        <div id="agendamentos">
+                            <div class="card-agendamento">
+                                <div class="data-card">28<br>mai</div>
+                                <div class="texto-agenda">Reunião de alinhamento do projeto Alpha.</div>
+                            </div>
+                             <div class="card-agendamento">
+                                <div class="data-card">30<br>mai</div>
+                                <div class="texto-agenda">Call com cliente XYZ sobre novas funcionalidades.</div>
+                            </div>
+                        </div>
+                        <button id="btnSalvar">Salvar Modificações</button>
+                    </div>
+                </div>
+
+                <div class="sessao2">
+                    <div class="tx-latera2">
+                        <h3>Sugestões</h3>
+                    </div>
+                    <div class="card-lateral-1">
+                        <div class="perfil2-lateral">
+                            <div class="lado2">
+                                <img src="https://i.pinimg.com/474x/20/c1/ee/20c1eebcf52ff9b3e1ce4e683ce38beb.jpg" alt="Ana Clara">
+                                <p>Ana Clara</p>
+                            </div>
+                            <div class="lado3"> <a href="#">...</a> </div>
+                        </div>
+                    </div>
+                     <div class="card-lateral-1">
+                        <div class="perfil2-lateral">
+                            <div class="lado2">
+                                <img src="https://img.freepik.com/fotos-gratis/homem-sorridente-de-vista-frontal-a-beira-mar_23-2149737022.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Eduardo Ramos">
+                                <p>Eduardo Ramos</p>
+                            </div>
+                            <div class="lado3"> <a href="#">...</a> </div>
+                        </div>
+                    </div>
+                    <div class="card-lateral-1">
+                        <div class="perfil2-lateral">
+                            <div class="lado2">
+                                <img src="https://img.freepik.com/fotos-gratis/homem-jovem-e-careca-satisfeito-do-call-center-olhando-para-a-camera-e-apontando-os-dedos-para-cima-isolado-no-fundo-branco_141793-84055.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Victor Hugo">
+                                <p>Victor Hugo</p>
+                            </div>
+                            <div class="lado3"> <a href="#">...</a> </div>
+                        </div>
+                    </div>
+                    <div class="card-lateral-1">
+                        <div class="perfil2-lateral">
+                            <div class="lado2">
+                                <img src="https://img.freepik.com/fotos-premium/bela-mulher-negra-com-cabelo-afro-sorrindo-no-fundo-branco_1048944-323123.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Júlia Ramos">
+                                <p>Júlia Ramos</p>
+                            </div>
+                            <div class="lado3"> <a href="#">...</a> </div>
+                        </div>
+                    </div>
+                    <div class="card-lateral-1">
+                        <div class="perfil2-lateral">
+                            <div class="lado2">
+                                <img src="https://img.freepik.com/fotos-premium/um-jovem-de-cabelo-longo-barba-e-camisa-cinzenta-posa-em-frente-a-uma-estrutura-historica-de-tijolos_1309955-794.jpg?ga=GA1.1.1293792167.1750460706&semt=ais_hybrid&w=740" alt="Gabriel Pelícia">
+                                <p>Gabriel Pelícia</p>
+                            </div>
+                            <div class="lado3"> <a href="#">...</a> </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
